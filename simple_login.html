@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Aman</title>
+    <!-- Bootstrap 5 CDN untuk desain simpel & responsif -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            display: flex;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 400px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            background: white;
+        }
+
+        .btn-primary {
+            background-color: #0d6efd;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-card">
+        <h3 class="text-center mb-4">Masuk Ke Akun</h3>
+
+        <form action="/proses-login" method="POST">
+            <!-- Keamanan: Proteksi CSRF (Wajib di sisi Backend) -->
+            <input type="hidden" name="csrf_token" value="xyz123abc">
+
+            <div class="mb-3">
+                <label for="email" class="form-label">Alamat Email</label>
+                <input type="email" class="form-control" id="email" name="email" required placeholder="nama@email.com">
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">Kata Sandi</label>
+                <input type="password" class="form-control" id="password" name="password" required
+                    placeholder="••••••••">
+            </div>
+
+            <div class="mb-3 form-check d-flex justify-content-between">
+                <div>
+                    <input type="checkbox" class="form-check-input" id="remember">
+                    <label class="form-check-label" for="remember">Ingat Saya</label>
+                </div>
+                <a href="#" class="text-decoration-none small">Lupa Password?</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Masuk</button>
+        </form>
+
+        <p class="text-center mt-4 small">Belum punya akun? <a href="#" class="text-decoration-none">Daftar</a></p>
+    </div>
+
+</body>
+
+</html>

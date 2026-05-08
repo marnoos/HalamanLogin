@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuantumID - Future Authentication</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #8b5cf6;
+            --secondary: #06b6d4;
+            --accent: #ec4899;
+            --bg-dark: #020617;
+            --glass: rgba(255, 255, 255, 0.06);
+            --border: rgba(255, 255, 255, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            overflow: hidden;
+            background: var(--bg-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px;
+        }
+
+        /* DYNAMIC BACKGROUND */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.5;
+            animation: float 10s infinite ease-in-out;
+            z-index: 0;
+        }
+
+        .orb1 {
+            width: 400px;
+            height: 400px;
+            background: var(--primary);
+            top: -10%;
+            left: -10%;
+        }
+
+        .orb2 {
+            width: 350px;
+            height: 350px;
+            background: var(--secondary);
+            bottom: -10%;
+            right: -10%;
+            animation-delay: -2s;
+        }
+
+        .orb3 {
+            width: 300px;
+            height: 300px;
+            background: var(--accent);
+            top: 30%;
+            right: 20%;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            33% {
+                transform: translate(30px, -50px) scale(1.1);
+            }
+
+            66% {
+                transform: translate(-20px, 20px) scale(0.9);
+            }
+        }
+
+        .grid-overlay {
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 50px 50px;
+            mask-image: radial-gradient(circle at center, black, transparent 80%);
+            pointer-events: none;
+            opacity: 0.3;
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            width: 1100px;
+            max-width: 95%;
+            height: 700px;
+            display: flex;
+            background: var(--glass);
+            backdrop-filter: blur(40px);
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
+            position: relative;
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        /* LEFT SECTION */
+        .left {
+            width: 50%;
+            padding: 70px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), transparent);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: white;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .logo i {
+            font-size: 28px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 10px var(--primary));
+        }
+
+        .hero-text h1 {
+            font-size: 64px;
+            color: white;
+            line-height: 1;
+            margin-bottom: 20px;
+            background: linear-gradient(to bottom, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text p {
+            color: #94a3b8;
+            font-size: 18px;
+            max-width: 400px;
+        }
+
+        .quantum-badge {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 30px;
+            border: 1px solid var(--border);
+        }
+
+        .stats-grid {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .stat-item h4 {
+            color: var(--secondary);
+            font-size: 24px;
+        }
+
+        .stat-item span {
+            color: #64748b;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        /* RIGHT SECTION */
+        .right {
+            width: 50%;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 60px;
+            display: flex;
+            align-items: center;
+        }
+
+        .login-card {
+            width: 100%;
+        }
+
+        .tab-switcher {
+            display: flex;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 6px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            color: #94a3b8;
+            cursor: pointer;
+            border-radius: 15px;
+            transition: 0.3s;
+            font-weight: 600;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 10px 20px rgba(139, 92, 246, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            color: #e2e8f0;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 20px;
+            color: #64748b;
+            transition: 0.3s;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 18px 18px 18px 55px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            color: white;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-wrapper input:focus {
+            border-color: var(--secondary);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.15);
+        }
+
+        .input-wrapper input:focus+i {
+            color: var(--secondary);
+        }
+
+        .btn-initiate {
+            width: 100%;
+            padding: 20px;
+            border-radius: 20px;
+            border: none;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            font-weight: 800;
+            font-size: 16px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .btn-initiate:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(139, 92, 246, 0.4);
+        }
+
+        /* SCANNING EFFECT */
+        .btn-initiate::after {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: scan 2.5s infinite linear;
+        }
+
+        @keyframes scan {
+            0% {
+                top: -100%;
+            }
+
+            100% {
+                top: 100%;
+            }
+        }
+
+        .divider {
+            text-align: center;
+            margin: 30px 0;
+            position: relative;
+            color: #64748b;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+        }
+
+        .social-item {
+            aspect-ratio: 1;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .social-item:hover {
+            background: white;
+            color: black;
+            transform: translateY(-5px);
+        }
+
+        /* MOBILE RESPONSIVE */
+        @media (max-width: 968px) {
+            .container {
+                flex-direction: column;
+                height: auto;
+                margin: 20px;
+            }
+
+            .left,
+            .right {
+                width: 100%;
+                padding: 40px;
+            }
+
+            .hero-text h1 {
+                font-size: 40px;
+            }
+
+            body {
+                overflow-y: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    <div class="grid-overlay"></div>
+
+    <div class="container">
+        <div class="left">
+            <div class="logo">
+                <i class="fa-solid fa-atom"></i>
+                <span>QUANTUMID</span>
+            </div>
+
+            <div class="hero-text">
+                <h1>Next-Gen<br>Portal</h1>
+                <p>Amankan aset digital Anda dengan enkripsi kuantum tingkat lanjut.</p>
+            </div>
+
+            <div class="quantum-badge">
+                <p style="color: white; font-weight: 600; margin-bottom: 5px;">Security Status</p>
+                <p style="color: #64748b; font-size: 14px;">Terminal ID: Q-9982-AX</p>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <h4>99.9%</h4>
+                        <span>Uptime</span>
+                    </div>
+                    <div class="stat-item">
+                        <h4>AES</h4>
+                        <span>Crypt</span>
+                    </div>
+                    <div class="stat-item">
+                        <h4>SSL</h4>
+                        <span>Active</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="right">
+            <div class="login-card">
+                <div class="tab-switcher">
+                    <div class="tab active" onclick="switchTab(this)">Login</div>
+                    <div class="tab" onclick="switchTab(this)">Register</div>
+                </div>
+
+                <div class="form-header" style="margin-bottom: 30px;">
+                    <h2 style="color: white; font-size: 32px;">Access Key</h2>
+                    <p style="color: #64748b;">Verifikasi identitas untuk melanjutkan</p>
+                </div>
+
+                <div class="form-group">
+                    <label>Terminal Username</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-user-astronaut"></i>
+                        <input type="text" placeholder="Enter identity...">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Security Passcode</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <input type="password" placeholder="••••••••">
+                    </div>
+                </div>
+
+                <button class="btn-initiate" id="loginBtn">
+                    INITIATE SEQUENCE
+                </button>
+
+                <div class="divider">External Auth</div>
+
+                <div class="social-grid">
+                    <div class="social-item"><i class="fa-brands fa-google"></i></div>
+                    <div class="social-item"><i class="fa-brands fa-apple"></i></div>
+                    <div class="social-item"><i class="fa-brands fa-github"></i></div>
+                    <div class="social-item"><i class="fa-brands fa-discord"></i></div>
+                    <div class="social-item"><i class="fa-brands fa-microsoft"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(el) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        const btn = document.getElementById('loginBtn');
+        btn.addEventListener('click', () => {
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> AUTHENTICATING...';
+            btn.style.opacity = '0.7';
+
+            setTimeout(() => {
+                btn.innerHTML = 'SEQUENCE COMPLETE';
+                btn.style.background = 'linear-gradient(135deg, #22c55e, #10b981)';
+                btn.style.opacity = '1';
+            }, 2000);
+        });
+
+        // Parallax Effect
+        document.addEventListener('mousemove', (e) => {
+            const container = document.querySelector('.container');
+            const x = (window.innerWidth / 2 - e.pageX) / 50;
+            const y = (window.innerHeight / 2 - e.pageY) / 50;
+            container.style.transform = `rotateY(${x}deg) rotateX(${-y}deg)`;
+        });
+    </script>
+</body>
+
+</html>

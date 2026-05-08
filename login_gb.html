@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Modern Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f4f7fb;
+            padding: 20px;
+        }
+
+        .login-container {
+            width: 950px;
+            height: 550px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* BAGIAN GAMBAR */
+        .login-image {
+            width: 50%;
+            background: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop') center/cover;
+            position: relative;
+        }
+
+        .overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            text-align: center;
+            color: white;
+        }
+
+        .overlay h1 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .overlay p {
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        /* BAGIAN FORM */
+        .login-form {
+            width: 50%;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-form h2 {
+            font-size: 34px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .login-form p {
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 5px rgba(79, 70, 229, 0.3);
+        }
+
+        .extra {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .extra a {
+            text-decoration: none;
+            color: #4f46e5;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #4f46e5;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-login:hover {
+            background: #4338ca;
+        }
+
+        .register {
+            margin-top: 25px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .register a {
+            text-decoration: none;
+            color: #4f46e5;
+            font-weight: bold;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:850px) {
+
+            .login-container {
+                flex-direction: column;
+                height: auto;
+            }
+
+            .login-image {
+                width: 100%;
+                height: 250px;
+            }
+
+            .login-form {
+                width: 100%;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <!-- BAGIAN GAMBAR -->
+        <div class="login-image">
+
+            <div class="overlay">
+                <div>
+                    <h1>Welcome Back</h1>
+                    <p>
+                        Sistem Informasi Akademik Modern
+                        untuk mempermudah pengelolaan data
+                        dan aktivitas pengguna.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- BAGIAN FORM -->
+        <div class="login-form">
+
+            <h2>Login</h2>
+            <p>Silakan login menggunakan akun Anda</p>
+
+            <form>
+
+                <div class="input-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="Masukkan email">
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="Masukkan password">
+                </div>
+
+                <div class="extra">
+
+                    <label>
+                        <input type="checkbox">
+                        Remember me
+                    </label>
+
+                    <a href="#">Lupa Password?</a>
+
+                </div>
+
+                <button type="submit" class="btn-login">
+                    LOGIN
+                </button>
+
+                <div class="register">
+                    Belum punya akun?
+                    <a href="#">Daftar</a>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
